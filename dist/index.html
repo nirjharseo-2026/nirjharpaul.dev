@@ -4,129 +4,158 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nirjhar Paul — Brand & Product Designer Portfolio</title>
+  <title>Nirjhar Paul — Brand & Digital Product Designer</title>
   <meta name="description"
-    content="Portfolio of Nirjhar Paul, a Senior Brand & Product Designer focused on creating human-centered brand experiences and digital products.">
+    content="Senior Brand & Product Designer focused on human-centered digital products, visual identity systems, and high-performance web engineering.">
 
-  <!-- Preload Hero Frame 1 for Instant Load -->
+  <!-- Google Fonts: Outfit, Instrument Serif, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Preload Hero Frame for Fast Initial Load -->
   <link rel="preload" href="/frames/frame_00001.jpg" as="image" fetchpriority="high">
 
-  <!-- CSS Stylesheet -->
-  <script type="module" crossorigin src="/assets/index-BwHbZr8h.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-MD0skJeI.css">
+  <!-- Main Stylesheet -->
+  <script type="module" crossorigin src="/assets/index-Co8sxpoI.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-kiU0TMqq.css">
 </head>
 
 <body>
 
-  <!-- Custom Cursor Elements -->
+  <!-- Minimal Interactive Cursor (Desktop Only) -->
   <div class="custom-cursor" id="cursor"></div>
   <div class="custom-cursor-follower" id="cursorFollower"></div>
 
-  <!-- Loading Screen -->
+  <!-- Minimal Loader Screen -->
   <div class="loader-screen" id="loaderScreen">
-    <div class="loader-logo">N Paul<span class="logo-dot"></span></div>
-    <div class="loader-bar-bg">
-      <div class="loader-bar-fill" id="loaderBar"></div>
+    <div class="loader-content">
+      <div class="loader-mark">N Paul<span class="logo-dot">.</span></div>
+      <div class="loader-progress-track">
+        <div class="loader-progress-bar" id="loaderBar"></div>
+      </div>
+      <div class="loader-text" id="loaderText">Initializing 0%</div>
     </div>
-    <div class="loader-status" id="loaderText">Loading Frames 0%</div>
   </div>
 
-  <!-- Fixed Cinematic 240FPS Canvas Backdrop -->
+  <!-- Canvas Motion Backdrop -->
   <div class="fixed-canvas-backdrop" id="canvasBackdrop">
     <canvas id="heroCanvas"></canvas>
-    <div class="hero-overlay-gradient"></div>
+    <div class="canvas-ambient-overlay"></div>
   </div>
 
   <!-- Navigation Header -->
   <header class="navbar" id="navbar">
     <div class="container nav-container">
-      <a href="#hero" class="logo">
-        N Paul<span class="logo-dot"></span>
+      <a href="#hero" class="brand-logo">
+        <span class="brand-name">N Paul<span class="logo-dot">.</span></span>
+        <span class="brand-title-badge">DESIGN & DIRECTION</span>
       </a>
 
-      <ul class="nav-links">
-        <li><a href="#hero" class="active">Home</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#portfolio">Portfolio</a></li>
-        <li><a href="#capabilities">Capabilities</a></li>
-      </ul>
+      <nav class="desktop-nav">
+        <ul class="nav-links">
+          <li><a href="#hero" class="active">Overview</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Selected Work</a></li>
+          <li><a href="#capabilities">Philosophy</a></li>
+        </ul>
+      </nav>
 
-      <div class="nav-right">
-        <button class="btn btn-primary open-modal-btn nav-desktop-cta">
-          Get in Touch
-          <span class="btn-icon-badge">↗</span>
+      <div class="nav-actions">
+        <div class="availability-badge">
+          <span class="status-indicator"></span>
+          <span class="status-text">Available Q3/Q4</span>
+        </div>
+        <button class="btn btn-outline open-modal-btn nav-cta-btn">
+          <span>Let's Talk</span>
+          <span class="btn-arrow">↗</span>
         </button>
 
         <!-- Mobile Menu Toggle Button -->
         <button class="nav-toggle-btn" id="navToggleBtn" aria-label="Toggle Menu">
           <span></span>
           <span></span>
-          <span></span>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer Overlay -->
+    <!-- Mobile Navigation Drawer -->
     <div class="mobile-nav-overlay" id="mobileNav">
+      <div class="mobile-nav-header">
+        <span class="mobile-nav-title">Navigation</span>
+      </div>
       <ul class="mobile-nav-links">
-        <li><a href="#hero" class="mobile-nav-link active">Home</a></li>
+        <li><a href="#hero" class="mobile-nav-link active">Overview</a></li>
         <li><a href="#services" class="mobile-nav-link">Services</a></li>
-        <li><a href="#portfolio" class="mobile-nav-link">Portfolio</a></li>
-        <li><a href="#capabilities" class="mobile-nav-link">Capabilities</a></li>
+        <li><a href="#portfolio" class="mobile-nav-link">Selected Work</a></li>
+        <li><a href="#capabilities" class="mobile-nav-link">Philosophy</a></li>
       </ul>
-      <button class="btn btn-accent open-modal-btn mobile-cta-btn" style="width: 100%; justify-content: center; margin-top: 24px;">
-        Get in Touch
-        <span class="btn-icon-badge">↗</span>
-      </button>
+      <div class="mobile-nav-footer">
+        <button class="btn btn-primary open-modal-btn" style="width: 100%; justify-content: center;">
+          <span>Start a Project</span>
+          <span class="btn-arrow">↗</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Main Content Wrapper -->
+  <!-- Main Document Body -->
   <main>
-    <!-- Hero Section -->
-    <section class="container hero-wrapper" id="hero">
-      <div class="hero-card">
-        <!-- Overlaid Content -->
-        <div class="hero-content">
-          <div class="hero-top">
-            <div class="hero-title-group">
-              <span class="hero-subtitle">Hey, I'm</span>
-              <h1 class="hero-h1">Nirjhar<br>Paul</h1>
-              <p class="hero-tagline">Creative Web designer and developer</p>
-            </div>
 
-            <div class="hero-quote-card">
-              <h3 class="hero-quote-title">Great design should feel invisible.</h3>
-              <p class="hero-quote-text">That's why I create simple, touch-driven & human-centered brand experiences.
-              </p>
-            </div>
-          </div>
+    <!-- Editorial Hero Section -->
+    <section class="container hero-section" id="hero">
+      <div class="hero-layout">
+        <!-- Top Status & Meta -->
+        <div class="hero-meta-bar">
+          <span class="hero-location-tag">Dhaka / Available Worldwide</span>
+          <span class="hero-meta-divider">—</span>
+          <span class="hero-role-tag">Senior Brand & Product Designer</span>
+        </div>
 
-          <!-- Bottom Pill Stats/Services -->
-          <div class="hero-bottom-bar">
-            <div class="pill-card">
-              <span class="pill-num">01</span>
-              <span class="pill-text">Brand Strategy</span>
-            </div>
-            <div class="pill-card">
-              <span class="pill-num">02</span>
-              <span class="pill-text">Brand Identity Design</span>
-            </div>
-            <div class="pill-card">
-              <span class="pill-num">03</span>
-              <span class="pill-text">Website Design and Web Application</span>
-            </div>
-            <div class="pill-card">
-              <span class="pill-num">04</span>
-              <span class="pill-text">Visual Systems</span>
+        <!-- Main Title & Bio -->
+        <div class="hero-main-content">
+          <h1 class="hero-heading">
+            Crafting <span class="font-serif text-italic text-accent">human-centered</span> digital products & strategic brand systems.
+          </h1>
+          
+          <div class="hero-bio-grid">
+            <p class="hero-bio-text">
+              I partner with ambitious founders, tech companies, and lifestyle brands to turn complex ideas into intuitive digital interfaces, cohesive identity systems, and high-performance web experiences.
+            </p>
+            <div class="hero-cta-group">
+              <button class="btn btn-primary open-modal-btn">
+                <span>Inquire About Project</span>
+                <span class="btn-arrow">↗</span>
+              </button>
+              <a href="#portfolio" class="btn btn-text">
+                <span>Explore Selected Work</span>
+                <span class="btn-down-icon">↓</span>
+              </a>
             </div>
           </div>
         </div>
 
-        <!-- Scroll Down Indicator -->
-        <div class="scroll-indicator">
-          <div class="mouse-icon">
-            <div class="mouse-dot"></div>
+        <!-- Hero Expertise Index Strip -->
+        <div class="hero-expertise-strip">
+          <div class="expertise-column">
+            <span class="expertise-index">01 /</span>
+            <h4 class="expertise-title">Brand Identity</h4>
+            <p class="expertise-desc">Visual strategy, typography systems, and brand guidelines.</p>
+          </div>
+          <div class="expertise-column">
+            <span class="expertise-index">02 /</span>
+            <h4 class="expertise-title">Product & UI/UX</h4>
+            <p class="expertise-desc">Web apps, SaaS interfaces, design systems, and user flows.</p>
+          </div>
+          <div class="expertise-column">
+            <span class="expertise-index">03 /</span>
+            <h4 class="expertise-title">Web Engineering</h4>
+            <p class="expertise-desc">Modern frontend, fluid canvas motion, and high-fps performance.</p>
+          </div>
+          <div class="expertise-column">
+            <span class="expertise-index">04 /</span>
+            <h4 class="expertise-title">Creative Direction</h4>
+            <p class="expertise-desc">Art direction, interactive prototyping, and spatial composition.</p>
           </div>
         </div>
       </div>
@@ -134,296 +163,439 @@
 
     <!-- Brand Logotypes Ticker Marquee -->
     <section class="marquee-section">
-      <div class="marquee-label">Trusted by top brands for exceptional design</div>
-      <div class="marquee-container">
-        <div class="marquee-content">
-          <div class="brand-logo-item"><span class="brand-icon">❖</span> HyperBox</div>
-          <div class="brand-logo-item"><span class="brand-icon">◬</span> EffectBox</div>
-          <div class="brand-logo-item"><span class="brand-icon">◰</span> FrameBox</div>
-          <div class="brand-logo-item"><span class="brand-icon">◲</span> ShipBox</div>
-          <div class="brand-logo-item"><span class="brand-icon">◱</span> TapeBox</div>
-          <div class="brand-logo-item"><span class="brand-icon">◈</span> NextBox</div>
-          <div class="brand-logo-item"><span class="brand-icon">⬡</span> CraftBox</div>
+      <div class="marquee-inner container">
+        <span class="marquee-header-label">COLLABORATION & SECTOR EXPERIENCE</span>
+        <div class="marquee-viewport">
+          <div class="marquee-track">
+            <div class="brand-item">Fintech Platforms</div>
+            <div class="brand-item-dot">•</div>
+            <div class="brand-item">AI Workflow SaaS</div>
+            <div class="brand-item-dot">•</div>
+            <div class="brand-item">Luxury Consumer Brands</div>
+            <div class="brand-item-dot">•</div>
+            <div class="brand-item">Interactive E-Commerce</div>
+            <div class="brand-item-dot">•</div>
+            <div class="brand-item">Enterprise Web Apps</div>
+            <div class="brand-item-dot">•</div>
+            <div class="brand-item">Design Systems</div>
+            <div class="brand-item-dot">•</div>
 
-          <!-- Duplicate for continuous scroll loop -->
-          <div class="brand-logo-item"><span class="brand-icon">❖</span> HyperBox</div>
-          <div class="brand-logo-item"><span class="brand-icon">◬</span> EffectBox</div>
-          <div class="brand-logo-item"><span class="brand-icon">◰</span> FrameBox</div>
-          <div class="brand-logo-item"><span class="brand-icon">◲</span> ShipBox</div>
-          <div class="brand-logo-item"><span class="brand-icon">◱</span> TapeBox</div>
-          <div class="brand-logo-item"><span class="brand-icon">◈</span> NextBox</div>
-          <div class="brand-logo-item"><span class="brand-icon">⬡</span> CraftBox</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- My Services Section -->
-    <section class="container section" id="services">
-      <div class="section-header">
-        <div>
-          <span class="section-tag">My Services</span>
-          <h2 class="section-title">Creative Services That Elevate Your Brand</h2>
-        </div>
-        <div class="section-header-right">
-          <p class="section-desc">
-            Offering end-to-end web design, brand identity systems, custom web applications, and digital product experiences tailored to drive real growth.
-          </p>
-          <button class="btn btn-accent open-modal-btn">
-            Get in Touch
-            <span class="btn-icon-badge">↗</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 3 Service Showcase Cards Grid -->
-      <div class="projects-grid">
-        <!-- Service Card 1: Creative Web Design -->
-        <div class="project-card">
-          <div class="project-img-wrapper">
-            <span class="project-badge">Service 01 / Design & UI/UX</span>
-            <img src="/images/service_web_design.jpg" alt="Creative Web Design" class="project-img" loading="lazy" decoding="async" width="900" height="562">
-          </div>
-          <div class="project-details">
-            <h3 class="project-title">Creative Web Design</h3>
-            <p class="project-category">Bespoke UI/UX design, interactive prototyping & high-impact visual design systems.</p>
-          </div>
-        </div>
-
-        <!-- Service Card 2: Web Development -->
-        <div class="project-card">
-          <div class="project-img-wrapper">
-            <span class="project-badge">Service 02 / Engineering & Code</span>
-            <img src="/images/service_web_dev.jpg" alt="Web Development" class="project-img" loading="lazy" decoding="async" width="900" height="562">
-          </div>
-          <div class="project-details">
-            <h3 class="project-title">Web Development</h3>
-            <p class="project-category">Fluid motion web applications, high-performance 60fps canvas & modern tech stack.</p>
-          </div>
-        </div>
-
-        <!-- Service Card 3: AI Automation and Workflow -->
-        <div class="project-card">
-          <div class="project-img-wrapper">
-            <span class="project-badge">Service 03 / AI & Automation</span>
-            <img src="/images/service_ai_workflow.jpg" alt="AI Automation and Workflow" class="project-img" loading="lazy" decoding="async" width="900" height="562">
-          </div>
-          <div class="project-details">
-            <h3 class="project-title">AI Automation & Workflow</h3>
-            <p class="project-category">Custom AI agent integration, automated business workflows & process orchestration.</p>
+            <!-- Loop Copy -->
+            <div class="brand-item">Fintech Platforms</div>
+            <div class="brand-item-dot">•</div>
+            <div class="brand-item">AI Workflow SaaS</div>
+            <div class="brand-item-dot">•</div>
+            <div class="brand-item">Luxury Consumer Brands</div>
+            <div class="brand-item-dot">•</div>
+            <div class="brand-item">Interactive E-Commerce</div>
+            <div class="brand-item-dot">•</div>
+            <div class="brand-item">Enterprise Web Apps</div>
+            <div class="brand-item-dot">•</div>
+            <div class="brand-item">Design Systems</div>
+            <div class="brand-item-dot">•</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Portfolio / Selected Works Section -->
-    <section class="container section" id="portfolio">
-      <div class="section-header">
-        <div>
-          <span class="section-tag">Selected Works</span>
-          <h2 class="section-title">Crafting Digital Products & Brand Systems</h2>
+    <!-- Services & Capabilities Breakdown -->
+    <section class="container section-spacing" id="services">
+      <div class="section-heading-bar">
+        <div class="section-label-group">
+          <span class="section-num">01</span>
+          <span class="section-label">Core Practice</span>
         </div>
-        <div class="section-header-right">
-          <p class="section-desc">
-            A curated showcase of recent client projects across fintech dashboards, AI SaaS platforms, luxury brand identities, and high-performance e-commerce experiences.
-          </p>
-          <div class="portfolio-filter-bar">
-            <button class="filter-btn active" data-filter="all">All Projects</button>
-            <button class="filter-btn" data-filter="app">SaaS & Apps</button>
-            <button class="filter-btn" data-filter="web">Web & UI/UX</button>
-            <button class="filter-btn" data-filter="brand">Branding</button>
+        <h2 class="section-title">End-to-End Capabilities & Design Services</h2>
+      </div>
+
+      <div class="services-editorial-grid">
+        <!-- Service Pillar 1 -->
+        <article class="service-editorial-card">
+          <div class="service-card-header">
+            <span class="service-card-num">01 / DESIGN & STRATEGY</span>
+            <h3 class="service-card-title">Brand Identity & Visual Systems</h3>
           </div>
+          <div class="service-card-body">
+            <img src="/images/service_web_design.jpg" alt="Brand Identity & Visual Systems" class="service-card-img" loading="lazy" decoding="async" width="900" height="562">
+            <p class="service-card-text">
+              Building memorable visual identities that stand out in crowded markets. From positioning and logo architecture to comprehensive design tokens and brand guidelines.
+            </p>
+            <ul class="service-spec-list">
+              <li>Visual Strategy & Positioning</li>
+              <li>Logo & Iconography Systems</li>
+              <li>Typography & Color Architecture</li>
+              <li>Brand Guidelines & Design Tokens</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Service Pillar 2 -->
+        <article class="service-editorial-card">
+          <div class="service-card-header">
+            <span class="service-card-num">02 / PRODUCT & UI/UX</span>
+            <h3 class="service-card-title">Digital Products & User Interfaces</h3>
+          </div>
+          <div class="service-card-body">
+            <img src="/images/service_web_dev.jpg" alt="Digital Products & User Interfaces" class="service-card-img" loading="lazy" decoding="async" width="900" height="562">
+            <p class="service-card-text">
+              Designing user-centered web applications, SaaS platforms, and complex dashboards with a focus on simplicity, touch responsiveness, and seamless user journeys.
+            </p>
+            <ul class="service-spec-list">
+              <li>Web & Mobile App UI/UX Design</li>
+              <li>Interactive Prototyping</li>
+              <li>Design Systems & Component Libraries</li>
+              <li>User Research & Experience Audits</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Service Pillar 3 -->
+        <article class="service-editorial-card">
+          <div class="service-card-header">
+            <span class="service-card-num">03 / ENGINEERING & AI</span>
+            <h3 class="service-card-title">Frontend Engineering & AI Workflows</h3>
+          </div>
+          <div class="service-card-body">
+            <img src="/images/service_ai_workflow.jpg" alt="Frontend Engineering & AI Workflows" class="service-card-img" loading="lazy" decoding="async" width="900" height="562">
+            <p class="service-card-text">
+              Translating visual concepts into pixel-perfect, accessible, and fast web code. Integrating subtle motion canvas engines and custom AI agent workflows.
+            </p>
+            <ul class="service-spec-list">
+              <li>Modern Frontend Development (HTML/CSS/JS/Vite)</li>
+              <li>Canvas Motion & 60fps Animation Engines</li>
+              <li>AI Workflow Integration & Process Automation</li>
+              <li>Performance Optimization & Accessibility</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Selected Works / Case Studies Section -->
+    <section class="container section-spacing" id="portfolio">
+      <div class="portfolio-section-header">
+        <div class="portfolio-header-left">
+          <div class="section-label-group">
+            <span class="section-num">02</span>
+            <span class="section-label">Case Studies</span>
+          </div>
+          <h2 class="section-title">Selected Works & Case Studies</h2>
+        </div>
+
+        <div class="portfolio-filter-nav">
+          <button class="filter-link active" data-filter="all">All Projects</button>
+          <button class="filter-link" data-filter="app">SaaS & Apps</button>
+          <button class="filter-link" data-filter="web">Web & E-Com</button>
+          <button class="filter-link" data-filter="brand">Branding</button>
         </div>
       </div>
 
-      <!-- Portfolio Grid -->
-      <div class="portfolio-grid">
-        <!-- Portfolio Card 1: Fintech Hub -->
-        <article class="portfolio-card reveal-on-scroll" data-category="app">
-          <div class="portfolio-img-container">
-            <span class="portfolio-category-tag">Fintech / Web App</span>
-            <img src="/images/portfolio_fintech.jpg" alt="Aura Financial Hub" class="portfolio-img" loading="lazy" decoding="async" width="900" height="675">
-            <div class="portfolio-overlay">
-              <span class="portfolio-hover-icon">↗</span>
+      <!-- Case Studies Showcase Grid -->
+      <div class="case-studies-grid">
+        
+        <!-- Case Study 1: Aura Financial Hub -->
+        <article class="case-study-card reveal-on-scroll" data-category="app">
+          <div class="case-study-visual">
+            <span class="case-study-badge">FINTECH PLATFORM</span>
+            <img src="/images/portfolio_fintech.jpg" alt="Aura Financial Hub" class="case-study-img" loading="lazy" decoding="async" width="900" height="675">
+            <div class="case-study-visual-overlay">
+              <span class="view-case-btn">View Case Details ↗</span>
             </div>
           </div>
-          <div class="portfolio-info">
-            <div class="portfolio-header">
-              <h3 class="portfolio-item-title">Aura Financial Hub</h3>
-              <span class="portfolio-year">2026</span>
+          <div class="case-study-meta">
+            <div class="case-study-header">
+              <h3 class="case-study-title">Aura Financial Hub</h3>
+              <span class="case-study-year">2026</span>
             </div>
-            <p class="portfolio-item-desc">Next-generation asset tracking and crypto analytics dashboard built with high-fps responsive charting.</p>
-            <div class="portfolio-tags">
-              <span class="portfolio-tag">Fintech</span>
-              <span class="portfolio-tag">UI/UX Design</span>
-              <span class="portfolio-tag">Dashboard</span>
+            <p class="case-study-summary">
+              Next-generation asset tracking and real-time financial analytics dashboard. Designed with focus on high data density readability, dark theme contrast, and modular chart widgets.
+            </p>
+            <div class="case-study-narrative">
+              <div class="narrative-point">
+                <strong>Challenge:</strong> Complex financial telemetry required clear hierarchy without cognitive overload.
+              </div>
+              <div class="narrative-point">
+                <strong>Outcome:</strong> 40% reduction in workflow steps for wealth management traders.
+              </div>
             </div>
-          </div>
-        </article>
-
-        <!-- Portfolio Card 2: AI Workflow SaaS -->
-        <article class="portfolio-card reveal-on-scroll" data-category="app">
-          <div class="portfolio-img-container">
-            <span class="portfolio-category-tag">AI SaaS Platform</span>
-            <img src="/images/portfolio_ai_saas.jpg" alt="Synapse AI Automation" class="portfolio-img" loading="lazy" decoding="async" width="900" height="675">
-            <div class="portfolio-overlay">
-              <span class="portfolio-hover-icon">↗</span>
-            </div>
-          </div>
-          <div class="portfolio-info">
-            <div class="portfolio-header">
-              <h3 class="portfolio-item-title">Synapse AI Automation</h3>
-              <span class="portfolio-year">2026</span>
-            </div>
-            <p class="portfolio-item-desc">Intelligent node-based workflow orchestration interface built for enterprise AI prompt management.</p>
-            <div class="portfolio-tags">
-              <span class="portfolio-tag">AI Engine</span>
-              <span class="portfolio-tag">Node Workflow</span>
-              <span class="portfolio-tag">SaaS Design</span>
+            <div class="case-study-tags">
+              <span class="tag-item">Fintech</span>
+              <span class="tag-item">UI/UX Design</span>
+              <span class="tag-item">Dashboard Architecture</span>
             </div>
           </div>
         </article>
 
-        <!-- Portfolio Card 3: Brand System -->
-        <article class="portfolio-card reveal-on-scroll" data-category="brand">
-          <div class="portfolio-img-container">
-            <span class="portfolio-category-tag">Brand System</span>
-            <img src="/images/portfolio_brand.jpg" alt="Aurora Luxury Identity" class="portfolio-img" loading="lazy" decoding="async" width="900" height="675">
-            <div class="portfolio-overlay">
-              <span class="portfolio-hover-icon">↗</span>
+        <!-- Case Study 2: Synapse AI Automation -->
+        <article class="case-study-card reveal-on-scroll" data-category="app">
+          <div class="case-study-visual">
+            <span class="case-study-badge">AI SAAS PLATFORM</span>
+            <img src="/images/portfolio_ai_saas.jpg" alt="Synapse AI Automation" class="case-study-img" loading="lazy" decoding="async" width="900" height="675">
+            <div class="case-study-visual-overlay">
+              <span class="view-case-btn">View Case Details ↗</span>
             </div>
           </div>
-          <div class="portfolio-info">
-            <div class="portfolio-header">
-              <h3 class="portfolio-item-title">Aurora Identity System</h3>
-              <span class="portfolio-year">2025</span>
+          <div class="case-study-meta">
+            <div class="case-study-header">
+              <h3 class="case-study-title">Synapse AI Automation</h3>
+              <span class="case-study-year">2026</span>
             </div>
-            <p class="portfolio-item-desc">Complete visual identity system, geometric logomark, typography hierarchy & design guidelines for luxury goods.</p>
-            <div class="portfolio-tags">
-              <span class="portfolio-tag">Brand Strategy</span>
-              <span class="portfolio-tag">Logomark</span>
-              <span class="portfolio-tag">Visual System</span>
+            <p class="case-study-summary">
+              Intelligent node-based visual workflow editor for enterprise prompt orchestration and AI pipeline debugging. Designed with fluid drag-and-drop canvas interactions.
+            </p>
+            <div class="case-study-narrative">
+              <div class="narrative-point">
+                <strong>Challenge:</strong> Standardizing multi-step AI agent workflows for non-technical operations teams.
+              </div>
+              <div class="narrative-point">
+                <strong>Outcome:</strong> Scaled deployment across 15+ enterprise engineering teams.
+              </div>
+            </div>
+            <div class="case-study-tags">
+              <span class="tag-item">AI Workflow</span>
+              <span class="tag-item">Node Interface</span>
+              <span class="tag-item">SaaS Architecture</span>
             </div>
           </div>
         </article>
 
-        <!-- Portfolio Card 4: E-Commerce Experience -->
-        <article class="portfolio-card reveal-on-scroll" data-category="web">
-          <div class="portfolio-img-container">
-            <span class="portfolio-category-tag">Web & E-Commerce</span>
-            <img src="/images/portfolio_ecom.jpg" alt="Aura Chronos E-Commerce" class="portfolio-img" loading="lazy" decoding="async" width="900" height="675">
-            <div class="portfolio-overlay">
-              <span class="portfolio-hover-icon">↗</span>
+        <!-- Case Study 3: Aurora Identity System -->
+        <article class="case-study-card reveal-on-scroll" data-category="brand">
+          <div class="case-study-visual">
+            <span class="case-study-badge">BRAND IDENTITY SYSTEM</span>
+            <img src="/images/portfolio_brand.jpg" alt="Aurora Identity System" class="case-study-img" loading="lazy" decoding="async" width="900" height="675">
+            <div class="case-study-visual-overlay">
+              <span class="view-case-btn">View Case Details ↗</span>
             </div>
           </div>
-          <div class="portfolio-info">
-            <div class="portfolio-header">
-              <h3 class="portfolio-item-title">Aura Chronos Experience</h3>
-              <span class="portfolio-year">2025</span>
+          <div class="case-study-meta">
+            <div class="case-study-header">
+              <h3 class="case-study-title">Aurora Visual Identity</h3>
+              <span class="case-study-year">2025</span>
             </div>
-            <p class="portfolio-item-desc">Immersive e-commerce store with interactive 3D product previewing and dark aesthetic micro-interactions.</p>
-            <div class="portfolio-tags">
-              <span class="portfolio-tag">E-Commerce</span>
-              <span class="portfolio-tag">Interactive Web</span>
-              <span class="portfolio-tag">3D Product</span>
+            <p class="case-study-summary">
+              Comprehensive brand architecture, geometric logomark, bespoke typography pairing, and physical/digital collateral guidelines for a modern luxury brand.
+            </p>
+            <div class="case-study-narrative">
+              <div class="narrative-point">
+                <strong>Challenge:</strong> Creating a timeless brand system that feels elevated across print and digital touchpoints.
+              </div>
+              <div class="narrative-point">
+                <strong>Outcome:</strong> Global brand launch featured in leading design publications.
+              </div>
+            </div>
+            <div class="case-study-tags">
+              <span class="tag-item">Brand Architecture</span>
+              <span class="tag-item">Logomark</span>
+              <span class="tag-item">Design Systems</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case Study 4: Aura Chronos Experience -->
+        <article class="case-study-card reveal-on-scroll" data-category="web">
+          <div class="case-study-visual">
+            <span class="case-study-badge">WEB & E-COMMERCE</span>
+            <img src="/images/portfolio_ecom.jpg" alt="Aura Chronos Experience" class="case-study-img" loading="lazy" decoding="async" width="900" height="675">
+            <div class="case-study-visual-overlay">
+              <span class="view-case-btn">View Case Details ↗</span>
+            </div>
+          </div>
+          <div class="case-study-meta">
+            <div class="case-study-header">
+              <h3 class="case-study-title">Aura Chronos Digital Showcase</h3>
+              <span class="case-study-year">2025</span>
+            </div>
+            <p class="case-study-summary">
+              Immersive luxury watch storefront with interactive 3D product customizer, editorial product storytelling, and micro-animated checkout experience.
+            </p>
+            <div class="case-study-narrative">
+              <div class="narrative-point">
+                <strong>Challenge:</strong> Replicating high-end boutique tactile feel on mobile and desktop web browsers.
+              </div>
+              <div class="narrative-point">
+                <strong>Outcome:</strong> Increased user engagement time by 3.2x and conversion by 28%.
+              </div>
+            </div>
+            <div class="case-study-tags">
+              <span class="tag-item">E-Commerce</span>
+              <span class="tag-item">3D Customizer</span>
+              <span class="tag-item">Frontend Motion</span>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Capabilities & Stats Section -->
-    <section class="container section" id="capabilities">
-      <div class="capabilities-wrapper">
-        <span class="section-tag">Core Capabilities</span>
-        <h2 class="section-title" style="margin-bottom: 24px;">Transforming Vision Into Tangible Products</h2>
-        <p class="section-desc" style="max-width: 700px;">
-          Combining strategic brand thinking with meticulous visual execution to deliver award-winning digital
-          experiences.
+    <!-- Philosophy & Working Method -->
+    <section class="container section-spacing" id="capabilities">
+      <div class="philosophy-wrapper">
+        <div class="section-label-group">
+          <span class="section-num">03</span>
+          <span class="section-label">Design Philosophy</span>
+        </div>
+        <h2 class="section-title philosophy-title">
+          Guiding Principles for <span class="font-serif text-italic text-accent">Thoughtful Digital Work</span>
+        </h2>
+        <p class="philosophy-intro">
+          Design should serve clarity and function before flourish. My approach combines strategic rigor, typographic precision, and clean code to build digital products that endure.
         </p>
 
-        <div class="stats-grid">
-          <div class="stat-item">
-            <div class="stat-number">08<span>+</span></div>
-            <div class="stat-label">Years of Design Experience</div>
+        <div class="principles-grid">
+          <div class="principle-card">
+            <span class="principle-num">01</span>
+            <h4 class="principle-heading">Human-Centered Clarity</h4>
+            <p class="principle-text">
+              Every design decision stems from real human needs. Interfaces should feel intuitive, frictionless, and respectful of the user's attention.
+            </p>
           </div>
-          <div class="stat-item">
-            <div class="stat-number">120<span>+</span></div>
-            <div class="stat-label">Projects Completed</div>
+
+          <div class="principle-card">
+            <span class="principle-num">02</span>
+            <h4 class="principle-heading">Systemic Consistency</h4>
+            <p class="principle-text">
+              Great products are built on strong visual systems. From design tokens to reusable code components, consistency scales quality.
+            </p>
           </div>
-          <div class="stat-item">
-            <div class="stat-number">99<span>%</span></div>
-            <div class="stat-label">Client Satisfaction Rate</div>
+
+          <div class="principle-card">
+            <span class="principle-num">03</span>
+            <h4 class="principle-heading">Purposeful Motion</h4>
+            <p class="principle-text">
+              Animation should guide narrative and illuminate spatial state changes, never act as empty decorative noise or slow down interactions.
+            </p>
           </div>
-          <div class="stat-item">
-            <div class="stat-number">14<span>x</span></div>
-            <div class="stat-label">Design Industry Awards</div>
+
+          <div class="principle-card">
+            <span class="principle-num">04</span>
+            <h4 class="principle-heading">Production Quality</h4>
+            <p class="principle-text">
+              Design doesn't end in Figma. I write semantic, responsive, and performance-optimized code so the final live output matches the vision.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="container">
-      <div class="cta-banner">
-        <h2 class="cta-title">Ready to Elevate Your Brand?</h2>
-        <p class="cta-subtitle">Let's collaborate to build an unforgettable visual identity and digital product
-          experience.</p>
-        <button class="btn btn-accent open-modal-btn" style="font-size: 16px; padding: 14px 32px;">
-          Start a Project Together
-          <span class="btn-icon-badge">↗</span>
-        </button>
+    <!-- Contact & Call to Action Banner -->
+    <section class="container section-spacing">
+      <div class="cta-editorial-box">
+        <div class="cta-content-wrapper">
+          <span class="cta-pretitle">HAVE A PROJECT IN MIND?</span>
+          <h2 class="cta-headline">
+            Let's build an <span class="font-serif text-italic text-accent">unforgettable digital product</span> together.
+          </h2>
+          <p class="cta-description">
+            Currently accepting select branding, product design, and web engineering inquiries for Q3/Q4 2026.
+          </p>
+          <div class="cta-action-row">
+            <button class="btn btn-primary open-modal-btn" style="padding: 16px 36px; font-size: 16px;">
+              <span>Start a Conversation</span>
+              <span class="btn-arrow">↗</span>
+            </button>
+            <a href="mailto:info@nirjharpaul.com" class="cta-direct-email">
+              info@nirjharpaul.com
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <!-- Contact Modal -->
-  <div class="modal-overlay" id="contactModal">
+  <div class="modal-overlay" id="contactModal" aria-hidden="true" role="dialog">
     <div class="modal-card">
       <button class="modal-close-btn" id="modalClose" aria-label="Close modal">✕</button>
-      <h3 class="modal-title">Let's Work Together</h3>
-      <p class="modal-subtitle">Fill out the form below and I'll respond within 24 hours.</p>
+      <div class="modal-header">
+        <span class="modal-tag">DIRECT INQUIRY</span>
+        <h3 class="modal-title">Initiate a Project</h3>
+        <p class="modal-subtitle">Share details about your goals, timeframe, and scope. I'll respond within 24 hours.</p>
+      </div>
 
-      <form id="contactForm">
-        <div class="form-group">
-          <label class="form-label" for="userName">Your Name</label>
-          <input type="text" id="userName" class="form-input" placeholder="e.g. Alex Morgan" required>
+      <form id="contactForm" class="modal-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="userName">Your Name</label>
+            <input type="text" id="userName" class="form-input" placeholder="e.g. Sarah Jenkins" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="userEmail">Email Address</label>
+            <input type="email" id="userEmail" class="form-input" placeholder="sarah@company.com" required>
+          </div>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="userEmail">Email Address</label>
-          <input type="email" id="userEmail" class="form-input" placeholder="alex@company.com" required>
+          <label class="form-label" for="projectType">Service Scope</label>
+          <select id="projectType" class="form-select">
+            <option value="product">Digital Product / UI/UX Design</option>
+            <option value="brand">Brand Strategy & Identity</option>
+            <option value="engineering">Web Engineering & Motion</option>
+            <option value="full">Full End-to-End Project</option>
+          </select>
         </div>
 
         <div class="form-group">
           <label class="form-label" for="userMessage">Project Overview</label>
           <textarea id="userMessage" class="form-textarea"
-            placeholder="Tell me about your goals, timeline, and budget..." required></textarea>
+            placeholder="Tell me about your project objectives, timeline, and budget expectation..." required></textarea>
         </div>
 
-        <button type="submit" class="btn btn-accent" style="width: 100%; justify-content: center; padding: 14px;">
-          Send Message ↗
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 16px;">
+          <span>Submit Project Inquiry</span>
+          <span class="btn-arrow">↗</span>
         </button>
       </form>
     </div>
   </div>
 
-  <!-- Footer -->
+  <!-- Editorial Footer -->
   <footer class="footer">
-    <div class="container footer-content">
-      <div>© 2026 N Paul. All rights reserved.</div>
-      <div class="footer-email">
-        <a href="mailto:info@nirjharpaul.com">info@nirjharpaul.com</a>
+    <div class="container footer-layout">
+      <div class="footer-col-main">
+        <a href="#hero" class="footer-logo">N Paul<span class="logo-dot">.</span></a>
+        <p class="footer-tagline">
+          Senior Brand & Product Designer focused on human-centered digital products, identity systems, and frontend engineering.
+        </p>
       </div>
-      <ul class="social-links">
-        <li><a href="#">Twitter/X</a></li>
-        <li><a href="#">LinkedIn</a></li>
-        <li><a href="#">Dribbble</a></li>
-        <li><a href="#">Instagram</a></li>
-      </ul>
+
+      <div class="footer-col-links">
+        <span class="footer-col-title">Navigation</span>
+        <ul>
+          <li><a href="#hero">Overview</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Selected Work</a></li>
+          <li><a href="#capabilities">Philosophy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col-links">
+        <span class="footer-col-title">Connect</span>
+        <ul>
+          <li><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li><a href="https://dribbble.com" target="_blank" rel="noopener">Dribbble ↗</a></li>
+          <li><a href="https://twitter.com" target="_blank" rel="noopener">Twitter/X ↗</a></li>
+          <li><a href="https://github.com" target="_blank" rel="noopener">GitHub ↗</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col-status">
+        <span class="footer-col-title">Status</span>
+        <div class="footer-time-badge">
+          <span class="time-dot"></span>
+          <span>Dhaka (UTC+6)</span>
+        </div>
+        <a href="mailto:info@nirjharpaul.com" class="footer-email-link">info@nirjharpaul.com</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 Nirjhar Paul. All rights reserved.</span>
+      <span>Designed & Developed with Precision</span>
     </div>
   </footer>
 
-  <!-- Application Logic -->
+  <!-- Application Logic -->
 </body>
 
 </html>

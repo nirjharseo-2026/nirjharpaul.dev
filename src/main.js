@@ -1,11 +1,11 @@
 /* ==========================================================================
-   MAIN APPLICATION LOGIC & INTERACTION CONTROLLER (FAST LOADING OPTIMIZED)
+   MAIN APPLICATION INTERACTION ENGINE (OPTIMIZED & ACCESSIBLE)
    ========================================================================== */
 
 import { CanvasAnimationEngine } from './animationEngine.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-  // DOM Elements
+  // DOM References
   const canvasElement = document.getElementById('heroCanvas');
   const loaderScreen = document.getElementById('loaderScreen');
   const loaderBar = document.getElementById('loaderBar');
@@ -26,151 +26,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0 || window.innerWidth < 768;
 
-  // Hide custom cursor elements on touch devices to save mobile CPU
+  // 1. Cursor Handling for Desktop
   if (isTouchDevice) {
     if (cursorDot) cursorDot.style.display = 'none';
     if (cursorFollower) cursorFollower.style.display = 'none';
-  }
-
-  // Mobile Navigation Drawer Toggle
-  if (navToggleBtn && mobileNav) {
-    navToggleBtn.addEventListener('click', () => {
-      navToggleBtn.classList.toggle('active');
-      mobileNav.classList.toggle('active');
-      document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
-    });
-
-    mobileNavLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        navToggleBtn.classList.remove('active');
-        mobileNav.classList.remove('active');
-        document.body.style.overflow = '';
-      });
-    });
-  }
-
-  // 1. Initialize Canvas Animation Engine
-  const animationEngine = new CanvasAnimationEngine(canvasElement, 240, '/frames/frame_{index}.jpg');
-
-  let loaderHidden = false;
-  const hideLoader = () => {
-    if (loaderHidden) return;
-    loaderHidden = true;
-    if (loaderScreen) {
-      loaderScreen.classList.add('fade-out');
-      setTimeout(() => {
-        loaderScreen.style.display = 'none';
-      }, 500);
-    }
-  };
-
-  // Preload frames with progress handler
-  animationEngine.loadFrames(
-    (progress, loadedCount, totalFrames) => {
-      if (loaderBar) loaderBar.style.width = `${progress}%`;
-      if (loaderText) loaderText.textContent = `Loading ${progress}%`;
-
-      // Hide loader instantly when initial frame batch (e.g. 10% progress) is ready
-      if (progress >= 10 || loadedCount >= 5) {
-        hideLoader();
-      }
-    },
-    () => {
-      hideLoader();
-    }
-  );
-
-  // Fallback: Ensure loader screen hides after maximum 800ms regardless of connection
-  setTimeout(hideLoader, 800);
-
-  // 2. Full-Page Cinematic Frame Scrubbing Engine (RAF Throttled)
-  let ticking = false;
-  function updateScrollProgress() {
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const maxScrollable = document.documentElement.scrollHeight - window.innerHeight;
-    
-    const progressRatio = maxScrollable > 0 ? Math.max(0, Math.min(1, scrollTop / maxScrollable)) : 0;
-    animationEngine.setTargetProgress(progressRatio);
-
-    // Navbar scrolled state toggle
-    if (scrollTop > 40) {
-      navbar?.classList.add('scrolled');
-    } else {
-      navbar?.classList.remove('scrolled');
-    }
-
-    // Scroll Spy for Navigation Links
-    const sections = document.querySelectorAll('section[id]');
-    let currentSectionId = '';
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop - 120;
-      const sectionHeight = section.offsetHeight;
-      if (scrollTop >= sectionTop && scrollTop < sectionTop + sectionHeight) {
-        currentSectionId = section.getAttribute('id');
-      }
-    });
-
-    if (currentSectionId) {
-      const desktopNavLinks = document.querySelectorAll('.nav-links a');
-      desktopNavLinks.forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === `#${currentSectionId}`);
-      });
-      mobileNavLinks.forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === `#${currentSectionId}`);
-      });
-    }
-
-    ticking = false;
-  }
-
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(updateScrollProgress);
-      ticking = true;
-    }
-  }, { passive: true });
-
-  updateScrollProgress();
-
-  // 3. Scroll Reveal Observer for Cinematic Section Entrance
-  const revealElements = document.querySelectorAll('.project-card, .capabilities-wrapper, .cta-banner, .stat-item, .portfolio-card');
-  revealElements.forEach(el => el.classList.add('reveal-on-scroll'));
-
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('reveal-visible');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08 });
-
-  revealElements.forEach(el => revealObserver.observe(el));
-
-  // 3b. Interactive Portfolio Filter Logic
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const portfolioCards = document.querySelectorAll('.portfolio-card');
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const filterVal = btn.getAttribute('data-filter');
-
-      portfolioCards.forEach(card => {
-        const category = card.getAttribute('data-category');
-        if (filterVal === 'all' || category === filterVal) {
-          card.classList.remove('filtered-out');
-        } else {
-          card.classList.add('filtered-out');
-        }
-      });
-    });
-  });
-
-  // 4. Custom Cursor Follower (Desktop Only)
-  if (!isTouchDevice) {
+  } else {
     let mouseX = 0, mouseY = 0;
     let followerX = 0, followerY = 0;
     let hasMovedMouse = false;
@@ -205,46 +65,186 @@ document.addEventListener('DOMContentLoaded', () => {
     animateCursor();
 
     document.body.addEventListener('mouseover', (e) => {
-      if (e.target.closest('a, button, .project-card, .pill-card, input, textarea')) {
+      if (e.target.closest('a, button, .case-study-card, .service-editorial-card, input, select, textarea')) {
         document.body.classList.add('hovering-interactive');
       }
     }, { passive: true });
 
     document.body.addEventListener('mouseout', (e) => {
-      if (e.target.closest('a, button, .project-card, .pill-card, input, textarea')) {
+      if (e.target.closest('a, button, .case-study-card, .service-editorial-card, input, select, textarea')) {
         document.body.classList.remove('hovering-interactive');
       }
     }, { passive: true });
   }
 
-  // 5. Contact Modal Logic & Accessibility
+  // 2. Mobile Navigation Drawer Toggle
+  if (navToggleBtn && mobileNav) {
+    navToggleBtn.addEventListener('click', () => {
+      const isActive = navToggleBtn.classList.toggle('active');
+      mobileNav.classList.toggle('active', isActive);
+      document.body.style.overflow = isActive ? 'hidden' : '';
+    });
+
+    mobileNavLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navToggleBtn.classList.remove('active');
+        mobileNav.classList.remove('active');
+        document.body.style.overflow = '';
+      });
+    });
+  }
+
+  // 3. Canvas Animation Initialization
+  const animationEngine = new CanvasAnimationEngine(canvasElement, 240, '/frames/frame_{index}.jpg');
+
+  let loaderHidden = false;
+  const hideLoader = () => {
+    if (loaderHidden) return;
+    loaderHidden = true;
+    if (loaderScreen) {
+      loaderScreen.classList.add('fade-out');
+      setTimeout(() => {
+        loaderScreen.style.display = 'none';
+      }, 600);
+    }
+  };
+
+  animationEngine.loadFrames(
+    (progress, loadedCount) => {
+      if (loaderBar) loaderBar.style.width = `${progress}%`;
+      if (loaderText) loaderText.textContent = `Initializing ${progress}%`;
+
+      if (progress >= 10 || loadedCount >= 5) {
+        hideLoader();
+      }
+    },
+    () => {
+      hideLoader();
+    }
+  );
+
+  setTimeout(hideLoader, 800);
+
+  // 4. Scroll RAF Progress & Navbar Scroll Spy
+  let ticking = false;
+  function updateScrollProgress() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const maxScrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const progressRatio = maxScrollable > 0 ? Math.max(0, Math.min(1, scrollTop / maxScrollable)) : 0;
+
+    animationEngine.setTargetProgress(progressRatio);
+
+    if (scrollTop > 40) {
+      navbar?.classList.add('scrolled');
+    } else {
+      navbar?.classList.remove('scrolled');
+    }
+
+    const sections = document.querySelectorAll('section[id]');
+    let currentSectionId = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 140;
+      const sectionHeight = section.offsetHeight;
+      if (scrollTop >= sectionTop && scrollTop < sectionTop + sectionHeight) {
+        currentSectionId = section.getAttribute('id');
+      }
+    });
+
+    if (currentSectionId) {
+      const desktopLinks = document.querySelectorAll('.nav-links a');
+      desktopLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${currentSectionId}`);
+      });
+      mobileNavLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${currentSectionId}`);
+      });
+    }
+
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(updateScrollProgress);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  updateScrollProgress();
+
+  // 5. Scroll Reveal Observer
+  const revealElements = document.querySelectorAll('.case-study-card, .service-editorial-card, .principle-card, .cta-editorial-box');
+  revealElements.forEach(el => el.classList.add('reveal-on-scroll'));
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('reveal-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  revealElements.forEach(el => revealObserver.observe(el));
+
+  // 6. Interactive Portfolio Category Filtering
+  const filterLinks = document.querySelectorAll('.filter-link');
+  const caseStudyCards = document.querySelectorAll('.case-study-card');
+
+  filterLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      filterLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+
+      const filterValue = link.getAttribute('data-filter');
+
+      caseStudyCards.forEach(card => {
+        const category = card.getAttribute('data-category');
+        if (filterValue === 'all' || category === filterValue) {
+          card.classList.remove('filtered-out');
+        } else {
+          card.classList.add('filtered-out');
+        }
+      });
+    });
+  });
+
+  // 7. Contact Modal & Keyboard Accessibility
+  const openModal = () => {
+    navToggleBtn?.classList.remove('active');
+    mobileNav?.classList.remove('active');
+    document.body.style.overflow = '';
+    contactModal?.classList.add('active');
+    contactModal?.setAttribute('aria-hidden', 'false');
+  };
+
+  const closeModal = () => {
+    contactModal?.classList.remove('active');
+    contactModal?.setAttribute('aria-hidden', 'true');
+  };
+
   openModalBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      navToggleBtn?.classList.remove('active');
-      mobileNav?.classList.remove('active');
-      document.body.style.overflow = '';
-      contactModal?.classList.add('active');
+      openModal();
     });
   });
 
   if (modalCloseBtn) {
-    modalCloseBtn.addEventListener('click', () => {
-      contactModal?.classList.remove('active');
-    });
+    modalCloseBtn.addEventListener('click', closeModal);
   }
 
   if (contactModal) {
     contactModal.addEventListener('click', (e) => {
       if (e.target === contactModal) {
-        contactModal.classList.remove('active');
+        closeModal();
       }
     });
   }
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && contactModal?.classList.contains('active')) {
-      contactModal.classList.remove('active');
+      closeModal();
     }
   });
 
@@ -254,18 +254,20 @@ document.addEventListener('DOMContentLoaded', () => {
       const submitBtn = contactForm.querySelector('button[type="submit"]');
 
       if (submitBtn) {
-        submitBtn.textContent = '✓ Message Sent!';
-        submitBtn.style.background = '#10B981';
+        submitBtn.innerHTML = '<span>✓ Inquiry Received</span>';
+        submitBtn.style.background = '#22C55E';
+        submitBtn.style.color = '#FFFFFF';
       }
 
       setTimeout(() => {
-        contactModal?.classList.remove('active');
+        closeModal();
         if (contactForm) contactForm.reset();
         if (submitBtn) {
-          submitBtn.textContent = 'Send Message ↗';
+          submitBtn.innerHTML = '<span>Submit Project Inquiry</span><span class="btn-arrow">↗</span>';
           submitBtn.style.background = '';
+          submitBtn.style.color = '';
         }
-      }, 1500);
+      }, 1600);
     });
   }
 });
