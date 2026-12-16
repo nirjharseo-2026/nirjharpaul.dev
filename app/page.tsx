@@ -1,3 +1,4 @@
+import Image from "next/image";
 import LeadForm from "@/components/LeadForm";
 import StickyCta from "@/components/StickyCta";
 import { site } from "@/lib/site";
@@ -234,11 +235,16 @@ export default function Home() {
 
         <section id="about" className="band">
           <div className="wrap about-grid">
-            <div className="about-mark" aria-hidden="true">
-              NP
-            </div>
+            <Image
+              className="about-photo"
+              src="/nirjhar-paul.webp"
+              alt="Illustrated portrait of Nirjhar Paul"
+              width={720}
+              height={721}
+              sizes="(max-width: 720px) 160px, 260px"
+            />
             <div>
-              <h2>Hi, I&apos;m Nirjhar.</h2>
+              <h2>Hi, I&apos;m Nirjhar Paul.</h2>
               <p>
                 I help local service businesses get more customers from their website and spend less
                 time on admin. I design every site and build every automation and AI agent myself, so you deal with me directly from the first call to launch.
