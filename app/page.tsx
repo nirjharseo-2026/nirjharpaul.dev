@@ -127,13 +127,29 @@ export default function Home() {
         <section id="hero" className="hero">
           <div className="wrap hero-grid">
             <div className="hero-copy">
-              <p className="kicker">For local service businesses in the US, Canada and the UK</p>
-              <h1>More calls and bookings from your website, without the headache.</h1>
-              <p className="lede">
-                I redesign outdated websites for plumbers, cleaners, clinics, contractors and other
-                local businesses, then build the automations and AI agents behind them. Your site
-                brings in the calls, and the follow-ups, bookings and admin run without you.
+              <p className="kicker">
+                Websites, AI agents and workflow automation for local service businesses in the US,
+                Canada and the UK
               </p>
+              <h1>More bookings from your website. Less admin behind it.</h1>
+              <p className="lede">
+                I build three things for plumbers, cleaners, clinics, contractors and other local
+                businesses:
+              </p>
+              <ul className="hero-services">
+                <li>
+                  <strong>Websites</strong> that load fast on any phone and make it easy to call or
+                  book you.
+                </li>
+                <li>
+                  <strong>AI agents</strong> that answer customer questions and book jobs 24/7, even
+                  while you&apos;re on site.
+                </li>
+                <li>
+                  <strong>Workflow automations</strong> that send the follow-ups, invoice reminders
+                  and review requests for you.
+                </li>
+              </ul>
               <div className="hero-actions">
                 <a href="#audit" className="btn btn-primary">
                   Get my free website audit

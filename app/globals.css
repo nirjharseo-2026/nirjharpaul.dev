@@ -221,8 +221,40 @@ a:hover {
 
 .lede {
   font-size: 1.16rem;
+  margin-bottom: 14px;
   color: var(--ink-2);
   max-width: 36em;
+}
+
+.hero-services {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+  display: grid;
+  gap: 10px;
+  max-width: 36em;
+}
+
+.hero-services li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 1.06rem;
+  color: var(--ink-2);
+}
+
+.hero-services li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 10px;
+  height: 10px;
+  background: var(--hivis);
+  border-radius: 2px;
+}
+
+.hero-services strong {
+  color: var(--ink);
 }
 
 .hero-actions {

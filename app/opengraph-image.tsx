@@ -22,10 +22,10 @@ export default function OpengraphImage() {
       >
         <div style={{ fontSize: 40, fontWeight: 700, color: "#f2c230" }}>nPaul</div>
         <div style={{ fontSize: 72, fontWeight: 800, lineHeight: 1.05, maxWidth: 980 }}>
-          More calls and bookings from your website.
+          More bookings from your website. Less admin behind it.
         </div>
         <div style={{ fontSize: 30, color: "#c9c7c2" }}>
-          Website redesign for local service businesses. Free website audit.
+          Websites, AI agents and workflow automation. Free website audit.
         </div>
       </div>
     ),
