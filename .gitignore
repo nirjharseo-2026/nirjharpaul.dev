@@ -1,4 +1,6 @@
 node_modules
-dist
+.next
 .vercel
-optimize_images.js
+out
+*.tsbuildinfo
+next-env.d.ts
