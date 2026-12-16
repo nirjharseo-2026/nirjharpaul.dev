@@ -9,5 +9,5 @@ export const site = {
   formEndpoint: "https://formsubmit.co/ajax/info@nirjharpaul.com",
   title: "Website Redesign for Local Service Businesses | nPaul",
   description:
-    "I redesign outdated websites for local service businesses in the US, Canada and the UK. Fast, mobile-friendly sites that bring in more calls. Get a free website audit.",
+    "Website redesign, business workflow automation and custom AI agents for local service businesses in the US, Canada and the UK. Get a free website audit.",
 };

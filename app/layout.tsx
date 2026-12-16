@@ -40,7 +40,7 @@ const jsonLd = {
   founder: { "@type": "Person", name: site.owner },
   areaServed: ["US", "CA", "GB"],
   description:
-    "Website redesign and lead follow-up automation for local service businesses.",
+    "Website redesign, business workflow automation and AI agent development for local service businesses.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

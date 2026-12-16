@@ -6,17 +6,32 @@ const services = [
   {
     name: "Website redesign",
     body: "Your old site becomes a fast, mobile-first site with click-to-call, online booking and clear answers to the questions customers ask before they hire you.",
+    examples: [
+      "Up to 5 pages, built around how customers find and call you",
+      "Online booking or quote requests",
+      "Google Business Profile and reviews linked in",
+    ],
     detail: "Most sites are ready in 2 to 3 weeks.",
   },
   {
-    name: "Lead follow-up automation",
-    body: "Every form, quote request and missed call gets an instant reply and lands in one simple list, so a lead never sits unanswered while you're on a job.",
-    detail: "Works with the email and calendar you already use.",
+    name: "Business workflow automation",
+    body: "The repetitive admin that eats your evenings runs on its own. I connect the tools you already use, like Gmail, Google Sheets, your calendar and your CRM, so information moves between them without copy and paste.",
+    examples: [
+      "Instant replies to every form, quote request and missed call",
+      "New leads logged in one sheet or CRM, with reminders to follow up",
+      "Booking confirmations, invoice reminders and review requests sent automatically",
+    ],
+    detail: "Built with no-code tools or custom code, whichever is cheaper for you to run.",
   },
   {
-    name: "AI receptionist",
-    body: "An assistant on your site that answers common questions about prices, areas and opening hours, and books appointments at 11pm when nobody is at the desk.",
-    detail: "You decide what it can and can't say.",
+    name: "AI agents",
+    body: "Custom AI agents trained on your services, prices and policies. They handle the conversations and tasks that don't need you, and pass the rest to you with the details already collected.",
+    examples: [
+      "A website or WhatsApp assistant that answers questions and books jobs 24/7",
+      "Lead qualifying: asks the right questions, then sends you only serious enquiries",
+      "Email and message drafting in your tone, for you to approve and send",
+    ],
+    detail: "You decide what each agent can and can't say or do.",
   },
 ];
 
@@ -62,6 +77,18 @@ const faqs = [
     a: "Not in practice. I take calls in your morning or your evening, and I reply to every message within 24 hours. Most of the work happens while you sleep, so you wake up to progress.",
   },
   {
+    q: "What can an AI agent actually do for a small business?",
+    a: "The most useful ones answer the same questions customers ask every day, collect job details, book appointments and draft replies for you to approve. An agent is trained only on your own information, and anything it isn't sure about goes to you.",
+  },
+  {
+    q: "Is it safe to let AI talk to my customers?",
+    a: "You set the rules. The agent only uses the information you approve, it never makes promises about price or timing that you haven't set, and every conversation is logged so you can check it. Most clients start with an agent that drafts and they approve, then let it reply on its own once they trust it.",
+  },
+  {
+    q: "Do I need a new website to get automation or an AI agent?",
+    a: "No. Automations and agents work with the site and tools you already have. Many clients start there and redesign the site later.",
+  },
+  {
     q: "How long does a website take?",
     a: "A typical local business site with up to 5 pages takes 2 to 3 weeks from the day you approve the design.",
   },
@@ -103,8 +130,8 @@ export default function Home() {
               <h1>More calls and bookings from your website, without the headache.</h1>
               <p className="lede">
                 I redesign outdated websites for plumbers, cleaners, clinics, contractors and other
-                local businesses. Your new site loads fast, works on every phone and makes it easy to
-                call you. Then I can automate the follow-ups so no lead slips through.
+                local businesses, then build the automations and AI agents behind them. Your site
+                brings in the calls, and the follow-ups, bookings and admin run without you.
               </p>
               <div className="hero-actions">
                 <a href="#audit" className="btn btn-primary">
@@ -164,12 +191,19 @@ export default function Home() {
 
         <section id="services" className="band">
           <div className="wrap">
-            <h2 className="section-title">What I do for local service businesses</h2>
+            <h2 className="section-title">Websites, automation and AI agents for your business</h2>
             <div className="service-list">
               {services.map((s) => (
                 <article key={s.name} className="service">
                   <h3>{s.name}</h3>
-                  <p>{s.body}</p>
+                  <div>
+                    <p>{s.body}</p>
+                    <ul className="service-examples">
+                      {s.examples.map((e) => (
+                        <li key={e}>{e}</li>
+                      ))}
+                    </ul>
+                  </div>
                   <p className="service-detail">{s.detail}</p>
                 </article>
               ))}
@@ -206,8 +240,8 @@ export default function Home() {
             <div>
               <h2>Hi, I&apos;m Nirjhar.</h2>
               <p>
-                I help local service businesses get more customers from their website. I design and
-                build every site myself, so you deal with me directly from the first call to launch.
+                I help local service businesses get more customers from their website and spend less
+                time on admin. I design every site and build every automation and AI agent myself, so you deal with me directly from the first call to launch.
                 There are no account managers and no hand-offs to juniors.
               </p>
               <p>
@@ -264,7 +298,7 @@ export default function Home() {
       <footer className="site-footer">
         <div className="wrap footer-inner">
           <p>
-            <strong>nPaul</strong> is Nirjhar Paul. Websites and lead automation for local service
+            <strong>nPaul</strong> is Nirjhar Paul. Websites, workflow automation and AI agents for local service
             businesses.
           </p>
           <p>

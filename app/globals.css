@@ -439,6 +439,19 @@ a:hover {
   margin: 0;
 }
 
+.service-examples {
+  margin: 14px 0 0;
+  padding-left: 1.1em;
+  display: grid;
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: 0.97rem;
+}
+
+.service-examples li::marker {
+  color: var(--hivis-deep);
+}
+
 .service-detail {
   color: var(--slate);
   font-size: 0.95rem;
