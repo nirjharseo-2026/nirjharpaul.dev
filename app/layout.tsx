@@ -4,6 +4,7 @@ import "@fontsource-variable/archivo";
 import "@fontsource-variable/public-sans";
 import "./globals.css";
 import { site } from "@/lib/site";
+import { faqs } from "@/lib/faqs";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -26,22 +27,35 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1b1d1f",
+  themeColor: "#121315",
   width: "device-width",
   initialScale: 1,
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: site.name,
-  url: site.url,
-  email: site.email,
-  founder: { "@type": "Person", name: site.owner },
-  areaServed: ["US", "CA", "GB"],
-  description:
-    "Website redesign, business workflow automation and AI agent development for local service businesses.",
-};
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: site.name,
+    url: site.url,
+    image: `${site.url}/nirjhar-paul.webp`,
+    logo: `${site.url}/icon.svg`,
+    founder: { "@type": "Person", name: site.owner, image: `${site.url}/nirjhar-paul.webp` },
+    areaServed: ["US", "CA", "GB"],
+    priceRange: "Fixed quote",
+    description:
+      "Website redesign, business workflow automation and AI agent development for local service businesses.",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -6,7 +6,7 @@ export default function StickyCta() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    const ids = ["hero", "audit", "contact"];
+    const ids = ["hero", "audit", "book", "contact"];
     const visible = new Set<string>();
     const io = new IntersectionObserver(
       (entries) => {

@@ -1,7 +1,43 @@
 import Image from "next/image";
 import LeadForm from "@/components/LeadForm";
 import StickyCta from "@/components/StickyCta";
+import CalendlyEmbed from "@/components/CalendlyEmbed";
 import { site } from "@/lib/site";
+import { faqs } from "@/lib/faqs";
+
+const facts = [
+  { big: "Fixed", small: "One price in writing before any work starts. No hourly billing." },
+  { big: "24h", small: "I reply to every message within a day, usually much sooner." },
+  { big: "1:1", small: "You work with me directly. No account managers, no juniors." },
+  { big: "2–3 wks", small: "From approved design to a live site, for most local businesses." },
+];
+
+const work = [
+  {
+    name: "Vanity Bee by Chhaya",
+    kind: "Beauty salon in Uttara, Dhaka",
+    slug: "vanity-bee",
+    summary:
+      "A warm, bilingual site for a small salon on the 10th floor. The goal was simple: get people from Google to a WhatsApp message or a phone call in one tap.",
+    built: [
+      "English and Bangla copy, written for the salon's real customers",
+      "Tap-to-call and WhatsApp buttons on every screen",
+      "Full service menu with prices, plus map directions to the door",
+    ],
+  },
+  {
+    name: "Shizen",
+    kind: "Salon and spa in Uttara, Dhaka",
+    slug: "shizen",
+    summary:
+      "A calm, slower design for a salon and spa that sells an experience, not a discount. Bridal packages get their own space because that's where the bookings are.",
+    built: [
+      "One-page layout that reads well on a phone",
+      "Services, bridal packages and a gallery in a clear order",
+      "Booking button that opens a ready-written WhatsApp message",
+    ],
+  },
+];
 
 const services = [
   {
@@ -15,22 +51,22 @@ const services = [
     detail: "Most sites are ready in 2 to 3 weeks.",
   },
   {
-    name: "Business workflow automation",
+    name: "Workflow automation",
     body: "The repetitive admin that eats your evenings runs on its own. I connect the tools you already use, like Gmail, Google Sheets, your calendar and your CRM, so information moves between them without copy and paste.",
     examples: [
       "Instant replies to every form, quote request and missed call",
       "New leads logged in one sheet or CRM, with reminders to follow up",
       "Booking confirmations, invoice reminders and review requests sent automatically",
     ],
-    detail: "Built with no-code tools or custom code, whichever is cheaper for you to run.",
+    detail: "No-code tools or custom code, whichever is cheaper for you to run.",
   },
   {
     name: "AI agents",
-    body: "Custom AI agents trained on your services, prices and policies. They handle the conversations and tasks that don't need you, and pass the rest to you with the details already collected.",
+    body: "Custom AI agents trained on your services, prices and policies. They handle the conversations that don't need you, and pass the rest to you with the details already collected.",
     examples: [
       "A website or WhatsApp assistant that answers questions and books jobs 24/7",
       "Lead qualifying: asks the right questions, then sends you only serious enquiries",
-      "Email and message drafting in your tone, for you to approve and send",
+      "Email and message drafts in your tone, for you to approve and send",
     ],
     detail: "You decide what each agent can and can't say or do.",
   },
@@ -52,7 +88,7 @@ const steps = [
   },
   {
     name: "Call and fixed quote",
-    body: "We talk for 30 minutes about your business. You get one fixed price in writing. No hourly billing.",
+    body: "We talk for 30 minutes about your business. You get one fixed price in writing.",
   },
   {
     name: "Design and build",
@@ -61,45 +97,6 @@ const steps = [
   {
     name: "Launch and support",
     body: "I move your domain, set up Google Search Console and stay on hand for fixes after launch.",
-  },
-];
-
-const faqs = [
-  {
-    q: "How much does a new website cost?",
-    a: "Every project gets a fixed price after a free call, so there are no surprises. The price depends on how many pages you need and whether you want booking or automation added. I'll always tell you the cost before any work starts.",
-  },
-  {
-    q: "Is the audit really free?",
-    a: "Yes. You get a written report on your site whether you hire me or not. Plenty of the fixes in it you can make yourself.",
-  },
-  {
-    q: "You're in Bangladesh. Will time zones be a problem?",
-    a: "Not in practice. I take calls in your morning or your evening, and I reply to every message within 24 hours. Most of the work happens while you sleep, so you wake up to progress.",
-  },
-  {
-    q: "What can an AI agent actually do for a small business?",
-    a: "The most useful ones answer the same questions customers ask every day, collect job details, book appointments and draft replies for you to approve. An agent is trained only on your own information, and anything it isn't sure about goes to you.",
-  },
-  {
-    q: "Is it safe to let AI talk to my customers?",
-    a: "You set the rules. The agent only uses the information you approve, it never makes promises about price or timing that you haven't set, and every conversation is logged so you can check it. Most clients start with an agent that drafts and they approve, then let it reply on its own once they trust it.",
-  },
-  {
-    q: "Do I need a new website to get automation or an AI agent?",
-    a: "No. Automations and agents work with the site and tools you already have. Many clients start there and redesign the site later.",
-  },
-  {
-    q: "How long does a website take?",
-    a: "A typical local business site with up to 5 pages takes 2 to 3 weeks from the day you approve the design.",
-  },
-  {
-    q: "Will I be able to edit the site myself?",
-    a: "Yes, if you want to. Or you can send me small changes and I'll handle them.",
-  },
-  {
-    q: "Do I keep my domain and my content?",
-    a: "Always. The domain, the site and everything on it belong to you.",
   },
 ];
 
@@ -112,10 +109,11 @@ export default function Home() {
             n<span>Paul</span>
           </a>
           <nav aria-label="Main">
+            <a href="#work">Work</a>
             <a href="#services">Services</a>
             <a href="#process">Process</a>
             <a href="#about">About</a>
-            <a href="#faq">FAQ</a>
+            <a href="#book">Book a call</a>
           </nav>
           <a href="#audit" className="btn btn-primary btn-small">
             Free website audit
@@ -128,39 +126,24 @@ export default function Home() {
           <div className="wrap hero-grid">
             <div className="hero-copy">
               <p className="kicker">
-                Websites, AI agents and workflow automation for local service businesses in the US,
-                Canada and the UK
+                For plumbers, cleaners, clinics, salons and contractors in the US, Canada and the UK
               </p>
               <h1>More bookings from your website. Less admin behind it.</h1>
               <p className="lede">
-                I build three things for plumbers, cleaners, clinics, contractors and other local
-                businesses:
+                I design fast websites that make it easy to call or book you, then add the
+                automations and AI agents that answer, follow up and remind customers while
+                you&apos;re out on a job.
               </p>
-              <ul className="hero-services">
-                <li>
-                  <strong>Websites</strong> that load fast on any phone and make it easy to call or
-                  book you.
-                </li>
-                <li>
-                  <strong>AI agents</strong> that answer customer questions and book jobs 24/7, even
-                  while you&apos;re on site.
-                </li>
-                <li>
-                  <strong>Workflow automations</strong> that send the follow-ups, invoice reminders
-                  and review requests for you.
-                </li>
-              </ul>
               <div className="hero-actions">
                 <a href="#audit" className="btn btn-primary">
                   Get my free website audit
                 </a>
-                <a href={site.calendly} className="btn btn-ghost" target="_blank" rel="noopener">
+                <a href="#book" className="btn btn-ghost">
                   Book a 30-min call
                 </a>
               </div>
               <p className="hero-trust">
-                The audit is free with no obligation. I reply within 24 hours and every project has a
-                fixed price.
+                Free, no obligation. You get a written report within 48 hours.
               </p>
             </div>
 
@@ -172,7 +155,7 @@ export default function Home() {
                   <strong>Phone number is an image.</strong> Nobody can tap it to call on mobile.
                 </li>
                 <li>
-                  <strong>6.8s to load on 4G.</strong> Over half of visitors leave before 3s.
+                  <strong>6.8s to load on 4G.</strong> Most visitors leave before 3s.
                 </li>
                 <li>
                   <strong>No service areas listed.</strong> Google can&apos;t tell which towns you
@@ -181,6 +164,71 @@ export default function Home() {
               </ol>
               <p className="note-sign">Fix these first. N.</p>
             </aside>
+          </div>
+
+          <div className="wrap">
+            <dl className="facts">
+              {facts.map((f) => (
+                <div key={f.big}>
+                  <dt>{f.big}</dt>
+                  <dd>{f.small}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <section id="work" className="band">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 className="section-title">Recent work</h2>
+              <p className="section-sub">
+                Real sites for real local businesses. Each one is built around a single job: get
+                the visitor to call, message or book.
+              </p>
+            </div>
+
+            <div className="work-list">
+              {work.map((w, i) => (
+                <article key={w.slug} className={`work${i % 2 ? " work-flip" : ""}`}>
+                  <div className="work-visual">
+                    <figure className="browser">
+                      <div className="browser-bar" aria-hidden="true">
+                        <i />
+                        <i />
+                        <i />
+                      </div>
+                      <Image
+                        src={`/work/${w.slug}.webp`}
+                        alt={`${w.name} website, desktop view`}
+                        width={1200}
+                        height={750}
+                        sizes="(max-width: 900px) 92vw, 640px"
+                      />
+                    </figure>
+                    <figure className="phone">
+                      <Image
+                        src={`/work/${w.slug}-m.webp`}
+                        alt={`${w.name} website on a phone`}
+                        width={390}
+                        height={844}
+                        sizes="150px"
+                      />
+                    </figure>
+                  </div>
+                  <div className="work-copy">
+                    <p className="work-kind">{w.kind}</p>
+                    <h3>{w.name}</h3>
+                    <p>{w.summary}</p>
+                    <ul className="ticks">
+                      {w.built.map((b) => (
+                        <li key={b}>{b}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -194,7 +242,7 @@ export default function Home() {
                 loads on a phone, and three fixes you can make this week, even if you never hire me.
               </p>
               <p className="muted">No sales pitch. Just the report.</p>
-              <ul className="checks" aria-label="Some of what I check">
+              <ul className="ticks ticks-dark" aria-label="Some of what I check">
                 {checks.map((c) => (
                   <li key={c}>{c}</li>
                 ))}
@@ -208,7 +256,13 @@ export default function Home() {
 
         <section id="services" className="band">
           <div className="wrap">
-            <h2 className="section-title">Websites, automation and AI agents for your business</h2>
+            <div className="section-head">
+              <h2 className="section-title">What I build for your business</h2>
+              <p className="section-sub">
+                Start with one. Most clients begin with the website and add the rest once
+                they&apos;ve seen it pay off.
+              </p>
+            </div>
             <div className="service-list">
               {services.map((s) => (
                 <article key={s.name} className="service">
@@ -232,7 +286,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="process" className="band band-concrete">
+        <section id="process" className="band band-bone">
           <div className="wrap">
             <h2 className="section-title">How a project works</h2>
             <ol className="steps">
@@ -251,20 +305,26 @@ export default function Home() {
 
         <section id="about" className="band">
           <div className="wrap about-grid">
-            <Image
-              className="about-photo"
-              src="/nirjhar-paul.webp"
-              alt="Illustrated portrait of Nirjhar Paul"
-              width={720}
-              height={721}
-              sizes="(max-width: 720px) 160px, 260px"
-            />
+            <div className="about-photo-wrap">
+              <Image
+                className="about-photo"
+                src="/nirjhar-paul.webp"
+                alt="Portrait of Nirjhar Paul"
+                width={720}
+                height={721}
+                sizes="(max-width: 720px) 180px, 300px"
+              />
+            </div>
             <div>
               <h2>Hi, I&apos;m Nirjhar Paul.</h2>
+              <p className="about-lead">
+                I help local service businesses get more customers from their website and spend
+                less time on admin.
+              </p>
               <p>
-                I help local service businesses get more customers from their website and spend less
-                time on admin. I design every site and build every automation and AI agent myself, so you deal with me directly from the first call to launch.
-                There are no account managers and no hand-offs to juniors.
+                I design every site and build every automation and AI agent myself, so you deal
+                with me from the first call to launch. There are no account managers and no
+                hand-offs to juniors.
               </p>
               <p>
                 I&apos;m based in Bangladesh and work with clients in the US, Canada and the UK. I
@@ -275,7 +335,25 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="faq" className="band band-concrete">
+        <section id="book" className="band band-dark">
+          <div className="wrap book-grid">
+            <div>
+              <h2>Pick a time to talk</h2>
+              <p>
+                30 minutes on a video or phone call. Tell me about your business and what&apos;s
+                not working, and I&apos;ll tell you what I&apos;d do and what it would cost.
+              </p>
+              <ul className="ticks ticks-dark">
+                <li>Times shown in your own time zone</li>
+                <li>You get a calendar invite and a reminder by email</li>
+                <li>No slides, no pressure, no obligation</li>
+              </ul>
+            </div>
+            <CalendlyEmbed />
+          </div>
+        </section>
+
+        <section id="faq" className="band band-bone">
           <div className="wrap faq-wrap">
             <h2 className="section-title">Questions, answered</h2>
             <div className="faq">
@@ -294,19 +372,17 @@ export default function Home() {
             <div>
               <h2>Let&apos;s get your phone ringing.</h2>
               <p>
-                Tell me a little about your business and what&apos;s not working. You&apos;ll get a
-                reply within 24 hours.
+                Tell me a little about your business and what&apos;s not working. The message comes
+                straight to my inbox and you&apos;ll get a reply within 24 hours.
               </p>
               <ul className="contact-list">
                 <li>
-                  <span>Book a call</span>
-                  <a href={site.calendly} target="_blank" rel="noopener">
-                    30 minutes on Calendly
-                  </a>
+                  <span>Prefer to talk?</span>
+                  <a href="#book">Book a 30-minute call</a>
                 </li>
                 <li>
-                  <span>Email</span>
-                  <a href={`mailto:${site.email}`}>{site.email}</a>
+                  <span>Want a written review first?</span>
+                  <a href="#audit">Get the free website audit</a>
                 </li>
               </ul>
             </div>
@@ -320,8 +396,8 @@ export default function Home() {
       <footer className="site-footer">
         <div className="wrap footer-inner">
           <p>
-            <strong>nPaul</strong> is Nirjhar Paul. Websites, workflow automation and AI agents for local service
-            businesses.
+            <strong>nPaul</strong> is Nirjhar Paul. Websites, workflow automation and AI agents for
+            local service businesses.
           </p>
           <p>
             <a href="/privacy">Privacy policy</a>

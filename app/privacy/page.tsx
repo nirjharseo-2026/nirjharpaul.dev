@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy policy | nPaul",
@@ -19,7 +18,7 @@ export default function Privacy() {
       <h2>Who I am</h2>
       <p>
         This website is run by Nirjhar Paul (nPaul), a web designer based in Bangladesh. You can
-        reach me at <a href={`mailto:${site.email}`}>{site.email}</a>.
+        reach me through the <a href="/#contact">contact form</a> on the home page.
       </p>
 
       <h2>What I collect</h2>
@@ -54,8 +53,8 @@ export default function Privacy() {
       <h2>Your rights</h2>
       <p>
         You can ask me to show you, correct or delete the details I hold about you at any time.
-        Email <a href={`mailto:${site.email}`}>{site.email}</a> and I&apos;ll respond within 30
-        days. If you&apos;re in the UK you can also complain to the Information Commissioner&apos;s
+        Send a request through the <a href="/#contact">contact form</a> and I&apos;ll respond
+        within 30 days. If you&apos;re in the UK you can also complain to the Information Commissioner&apos;s
         Office.
       </p>
     </main>
