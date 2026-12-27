@@ -1,4 +1,5 @@
 import Image from "next/image";
+import HeroGlobe from "@/components/HeroGlobe";
 import LeadForm from "@/components/LeadForm";
 import StickyCta from "@/components/StickyCta";
 import CalendlyEmbed from "@/components/CalendlyEmbed";
@@ -123,47 +124,33 @@ export default function Home() {
 
       <main id="main">
         <section id="hero" className="hero">
-          <div className="wrap hero-grid">
-            <div className="hero-copy">
-              <p className="kicker">
-                For plumbers, cleaners, clinics, salons and contractors in the US, Canada and the UK
-              </p>
-              <h1>More bookings from your website. Less admin behind it.</h1>
-              <p className="lede">
-                I design fast websites that make it easy to call or book you, then add the
-                automations and AI agents that answer, follow up and remind customers while
-                you&apos;re out on a job.
-              </p>
-              <div className="hero-actions">
-                <a href="#audit" className="btn btn-primary">
-                  Get my free website audit
-                </a>
-                <a href="#book" className="btn btn-ghost">
-                  Book a 30-min call
-                </a>
+          <div className="hero-stage">
+            <div className="wrap hero-grid">
+              <div className="hero-copy">
+                <p className="kicker">
+                  For plumbers, cleaners, clinics, salons and contractors in the US, Canada and the UK
+                </p>
+                <h1>More bookings from your website. Less admin behind it.</h1>
+                <p className="lede">
+                  I design fast websites that make it easy to call or book you, then add the
+                  automations and AI agents that answer, follow up and remind customers while
+                  you&apos;re out on a job.
+                </p>
+                <div className="hero-actions">
+                  <a href="#audit" className="btn btn-primary">
+                    Get my free website audit
+                  </a>
+                  <a href="#book" className="btn btn-ghost">
+                    Book a 30-min call
+                  </a>
+                </div>
+                <p className="hero-trust">
+                  Free, no obligation. You get a written report within 48 hours.
+                </p>
               </div>
-              <p className="hero-trust">
-                Free, no obligation. You get a written report within 48 hours.
-              </p>
-            </div>
 
-            <aside className="audit-note" aria-label="Example of what an audit note looks like">
-              <p className="note-tag">Sample audit note</p>
-              <p className="note-site">riversideplumbing.example</p>
-              <ol>
-                <li>
-                  <strong>Phone number is an image.</strong> Nobody can tap it to call on mobile.
-                </li>
-                <li>
-                  <strong>6.8s to load on 4G.</strong> Most visitors leave before 3s.
-                </li>
-                <li>
-                  <strong>No service areas listed.</strong> Google can&apos;t tell which towns you
-                  cover.
-                </li>
-              </ol>
-              <p className="note-sign">Fix these first. N.</p>
-            </aside>
+              <HeroGlobe />
+            </div>
           </div>
 
           <div className="wrap">
@@ -247,6 +234,23 @@ export default function Home() {
                   <li key={c}>{c}</li>
                 ))}
               </ul>
+              <aside className="audit-note" aria-label="Example of what an audit note looks like">
+                <p className="note-tag">Sample audit note</p>
+                <p className="note-site">riversideplumbing.example</p>
+                <ol>
+                  <li>
+                    <strong>Phone number is an image.</strong> Nobody can tap it to call on mobile.
+                  </li>
+                  <li>
+                    <strong>6.8s to load on 4G.</strong> Most visitors leave before 3s.
+                  </li>
+                  <li>
+                    <strong>No service areas listed.</strong> Google can&apos;t tell which towns you
+                    cover.
+                  </li>
+                </ol>
+                <p className="note-sign">Fix these first. N.</p>
+              </aside>
             </div>
             <div className="form-card">
               <LeadForm variant="audit" />
