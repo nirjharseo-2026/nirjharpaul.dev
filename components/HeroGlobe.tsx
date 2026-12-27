@@ -31,7 +31,11 @@ const CITIES: { at: LonLat; label?: string; side?: "left" | "right" }[] = [
   { at: [-87.6, 41.9] },
 ];
 
-const DOT_COLORS = ["#d9d5cb", "#a7acb3", "#6f757d"];
+const DOT_COLORS = [
+  [0xd9, 0xd5, 0xcb],
+  [0xa7, 0xac, 0xb3],
+  [0x6f, 0x75, 0x7d],
+];
 const ACCENT = "#f2c230";
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
@@ -86,7 +90,7 @@ function decodeDots(buffer: ArrayBuffer) {
   const map = new Float32Array(count * 2);
   const globe = new Float32Array(count * 3);
   const delay = new Float32Array(count);
-  const sprite = new Uint8Array(count);
+  const tone = new Uint8Array(count);
   for (let i = 0; i < count; i++) {
     const at = (k: number) => raw.getUint16(i * 8 + k * 2, true) / 65535;
     const [x, y] = toMap([88 + at(0) * 5, 20 + at(1) * 7]);
@@ -96,31 +100,46 @@ function decodeDots(buffer: ArrayBuffer) {
     const noise = ((i * 7919) % 1009) / 1009;
     // Dots furthest from Dhaka lift off first.
     delay[i] = clamp01(1 - Math.hypot(x - hubX, y - hubY) / 0.65) * 0.75 + noise * 0.25;
-    sprite[i] = noise < 0.5 ? 0 : noise < 0.82 ? 1 : 2;
+    tone[i] = noise < 0.5 ? 0 : noise < 0.82 ? 1 : 2;
   }
-  return { count, map, globe, delay, sprite };
+  return { count, map, globe, delay, tone };
 }
 
-function dotSprite(color: string, size: number) {
-  const c = document.createElement("canvas");
-  c.width = c.height = Math.ceil(size) + 2;
-  const g = c.getContext("2d")!;
-  g.fillStyle = color;
-  g.beginPath();
-  g.arc(c.width / 2, c.height / 2, size / 2, 0, Math.PI * 2);
-  g.fill();
-  return c;
+const PHASES = 4;
+
+// Antialiased dot shapes, one per quarter-pixel offset, as coverage from 0 to 1.
+function dotStamps(diameter: number) {
+  const width = Math.ceil(diameter) + 2;
+  const stamps: Float32Array[] = [];
+  for (let py = 0; py < PHASES; py++) {
+    for (let px = 0; px < PHASES; px++) {
+      const stamp = new Float32Array(width * width);
+      const cx = width / 2 + px / PHASES;
+      const cy = width / 2 + py / PHASES;
+      for (let i = 0; i < stamp.length; i++) {
+        const distance = Math.hypot((i % width) + 0.5 - cx, Math.floor(i / width) + 0.5 - cy);
+        stamp[i] = clamp01(diameter / 2 - distance + 0.5);
+      }
+      stamps.push(stamp);
+    }
+  }
+  return { width, stamps };
 }
 
 export default function HeroGlobe() {
   const track = useRef<HTMLDivElement>(null);
+  const disc = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const pulseCanvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const trackEl = track.current;
     const el = canvas.current;
+    const pulseEl = pulseCanvas.current;
+    const discEl = disc.current;
     const ctx = el?.getContext("2d");
-    if (!trackEl || !el || !ctx) return;
+    const pulseCtx = pulseEl?.getContext("2d");
+    if (!trackEl || !el || !pulseEl || !discEl || !ctx || !pulseCtx) return;
 
     let cancelled = false;
     const cleanups: (() => void)[] = [];
@@ -148,17 +167,30 @@ export default function HeroGlobe() {
 
       let size = 0;
       let scale = 1;
-      let sprites: HTMLCanvasElement[] = [];
+      let image: ImageData;
+      let pixels: Uint32Array;
+      let stamp = dotStamps(2);
+      let paths: { points: (Point | null)[]; length: number }[] = [];
+      let hub: Point = { x: 0, y: 0, z: 1 };
+      let drawn = "";
 
       const resize = () => {
         size = el.clientWidth;
         scale = Math.min(window.devicePixelRatio || 1, 2);
-        el.width = el.height = Math.round(size * scale);
-        const dot = Math.max(1.5, size / 215) * scale;
-        sprites = DOT_COLORS.map((c, i) => dotSprite(c, dot * (i === 0 ? 1.1 : 0.95)));
+        const px = Math.max(1, Math.round(size * scale));
+        el.width = el.height = pulseEl.width = pulseEl.height = px;
+        image = ctx.createImageData(px, px);
+        pixels = new Uint32Array(image.data.buffer);
+        stamp = dotStamps(Math.max(1.5, size / 215) * scale);
+        drawn = "";
       };
 
-      const line = (points: (Point | null)[], from: number, to: number) => {
+      const line = (
+        c: CanvasRenderingContext2D,
+        points: (Point | null)[],
+        from: number,
+        to: number,
+      ) => {
         const last = points.length - 1;
         const at = (u: number) => {
           const i = Math.min(last - 1, Math.floor(u * last));
@@ -168,59 +200,46 @@ export default function HeroGlobe() {
           const f = u * last - i;
           return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f };
         };
-        ctx.beginPath();
+        c.beginPath();
         let drawing = false;
         const steps = Math.max(2, Math.ceil((to - from) * last));
         for (let s = 0; s <= steps; s++) {
           const p = at(from + ((to - from) * s) / steps);
           if (p) {
-            if (drawing) ctx.lineTo(p.x, p.y);
-            else ctx.moveTo(p.x, p.y);
+            if (drawing) c.lineTo(p.x, p.y);
+            else c.moveTo(p.x, p.y);
           }
           drawing = Boolean(p);
         }
-        ctx.stroke();
+        c.stroke();
       };
 
-      const flow = (points: (Point | null)[], alpha: number, time: number, offset: number) => {
-        ctx.strokeStyle = ACCENT;
-        ctx.lineCap = "round";
-        ctx.globalAlpha = alpha * 0.55;
-        ctx.lineWidth = 1;
-        ctx.setLineDash([0.5, 3.5]);
-        line(points, 0, 1);
-        ctx.setLineDash([]);
-        ctx.globalAlpha = alpha;
-        ctx.lineWidth = Math.max(3, size / 105);
-        const length = points.reduce((sum, p, i) => {
-          const q = points[i - 1];
-          return p && q ? sum + Math.hypot(p.x - q.x, p.y - q.y) : sum;
-        }, 0);
-        const dash = Math.min(0.3, (size * 0.02) / Math.max(1, length));
-        const pulses = length > size * 0.2 ? 2 : 1;
-        for (let k = 0; k < pulses; k++) {
-          const u = (time * 0.22 + offset + k / pulses) % 1;
-          line(points, u * (1 - dash), u * (1 - dash) + dash);
-        }
-      };
+      const fades = () => ({
+        map: clamp01(1 - state.morph / 0.18) * clamp01((state.intro - 0.7) / 0.3),
+        globe: clamp01((state.morph - 0.7) / 0.3),
+      });
 
-      const draw = (time: number) => {
+      // The dots, routes and labels. Costly, so it only runs when they change.
+      const drawScene = () => {
         const { morph, intro } = state;
+        const key = `${morph.toFixed(4)} ${intro.toFixed(3)}`;
+        if (key === drawn) return;
+        drawn = key;
+
         const mid = size / 2;
         const mapHeight = size * 0.97;
         const radius = size * 0.43;
-        const spin = (VIEW.lon + Math.sin(time * 0.28) * 11 + (1 - morph) * 50) * RAD;
+        const spin = (VIEW.lon + (1 - morph) * 50) * RAD;
         const cosL = Math.cos(spin);
         const sinL = Math.sin(spin);
         const cosP = Math.cos(VIEW.lat * RAD);
         const sinP = Math.sin(VIEW.lat * RAD);
-        const project = (vx: number, vy: number, vz: number): Point => {
-          const x = vx * cosL - vz * sinL;
-          const depth = vx * sinL + vz * cosL;
+        const project = (v: number[]): Point => {
+          const depth = v[0] * sinL + v[2] * cosL;
           return {
-            x: mid + x * radius,
-            y: mid - (vy * cosP - depth * sinP) * radius,
-            z: vy * sinP + depth * cosP,
+            x: mid + (v[0] * cosL - v[2] * sinL) * radius,
+            y: mid - (v[1] * cosP - depth * sinP) * radius,
+            z: v[1] * sinP + depth * cosP,
           };
         };
         const onMap = (p: number[]): Point => ({
@@ -229,71 +248,100 @@ export default function HeroGlobe() {
           z: 1,
         });
         const onGlobe = (v: number[]): Point | null => {
-          const p = project(v[0], v[1], v[2]);
+          const p = project(v);
           return p.z < 0 && Math.hypot(p.x - mid, p.y - mid) < radius ? null : p;
         };
+        const fade = fades();
+        discEl.style.opacity = String(fade.globe);
 
-        ctx.setTransform(scale, 0, 0, scale, 0, 0);
-        ctx.clearRect(0, 0, size, size);
-
-        const globeIn = clamp01((morph - 0.7) / 0.3);
-        const mapIn = clamp01(1 - morph / 0.18) * clamp01((intro - 0.7) / 0.3);
-
-        if (globeIn > 0) {
-          ctx.globalAlpha = globeIn;
-          ctx.fillStyle = "#17191c";
-          ctx.strokeStyle = "#3a3e44";
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.arc(mid, mid, radius + 4, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-        }
-
-        const spriteSize = sprites[0].width / scale;
-        const half = spriteSize / 2;
+        pixels.fill(0);
+        const bytes = image.data;
+        const width = image.width;
+        const { width: box, stamps } = stamp;
+        const { map, globe, delay, tone } = dots;
         for (let i = 0; i < dots.count; i++) {
-          const appear = clamp01(intro * 1.7 - (1 - dots.delay[i]) * 0.7);
+          const appear = clamp01(intro * 1.7 - (1 - delay[i]) * 0.7);
           if (appear === 0) continue;
-          const t = ease(clamp01(morph * 1.5 - dots.delay[i] * 0.5));
-          let x = mid + dots.map[i * 2] * mapHeight;
-          let y = mid + dots.map[i * 2 + 1] * mapHeight;
+          const t = ease(clamp01(morph * 1.5 - delay[i] * 0.5));
+          let x = mid + map[i * 2] * mapHeight;
+          let y = mid + map[i * 2 + 1] * mapHeight;
           let alpha = appear;
           if (t > 0) {
-            const p = project(dots.globe[i * 3], dots.globe[i * 3 + 1], dots.globe[i * 3 + 2]);
-            const dx = p.x - x;
-            const dy = p.y - y;
+            const vx = globe[i * 3];
+            const vy = globe[i * 3 + 1];
+            const vz = globe[i * 3 + 2];
+            const depth = vx * sinL + vz * cosL;
+            const z = vy * sinP + depth * cosP;
+            const dx = mid + (vx * cosL - vz * sinL) * radius - x;
+            const dy = mid - (vy * cosP - depth * sinP) * radius - y;
             const curl = Math.sin(Math.PI * t) * 0.28;
             x += dx * t - dy * curl;
             y += dy * t + dx * curl;
-            const shade = p.z < 0 ? 0.1 : 0.45 + 0.55 * Math.min(1, p.z * 1.8);
+            const shade = z < 0 ? 0.1 : 0.45 + 0.55 * Math.min(1, z * 1.8);
             alpha *= 1 + (shade - 1) * t;
           }
-          ctx.globalAlpha = alpha;
-          ctx.drawImage(sprites[dots.sprite[i]], x - half, y - half, spriteSize, spriteSize);
+          const left = x * scale - box / 2;
+          const top = y * scale - box / 2;
+          const px = Math.floor(left);
+          const py = Math.floor(top);
+          if (px < 0 || py < 0 || px + box > width || py + box > width) continue;
+          const mask =
+            stamps[
+              Math.floor((top - py) * PHASES) * PHASES + Math.floor((left - px) * PHASES)
+            ];
+          const color = DOT_COLORS[tone[i]];
+          const strength = alpha * 255;
+          for (let k = 0; k < mask.length; k++) {
+            if (mask[k] === 0) continue;
+            const at = ((py + Math.floor(k / box)) * width + px + (k % box)) * 4;
+            const a = mask[k] * strength;
+            if (a <= bytes[at + 3]) continue;
+            bytes[at] = color[0];
+            bytes[at + 1] = color[1];
+            bytes[at + 2] = color[2];
+            bytes[at + 3] = a;
+          }
         }
+        ctx.putImageData(image, 0, 0);
 
-        if (mapIn > 0) {
-          routes.forEach((r, i) => flow(r.map(onMap), mapIn, time, i * 0.37));
-        }
-        if (globeIn > 0) {
-          arcs.forEach((a, i) => flow(a.map(onGlobe), globeIn, time * 0.7, i * 0.29));
-          ctx.fillStyle = ACCENT;
-          ctx.globalAlpha = globeIn;
-          cityVectors.forEach((v) => {
-            const p = project(v[0], v[1], v[2]);
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
-            ctx.fill();
-          });
+        const visible =
+          fade.map > 0
+            ? routes.map((r) => r.map(onMap))
+            : fade.globe > 0
+              ? arcs.map((a) => a.map(onGlobe))
+              : [];
+        paths = visible.map((points) => ({
+          points,
+          length: points.reduce((sum, p, i) => {
+            const q = points[i - 1];
+            return p && q ? sum + Math.hypot(p.x - q.x, p.y - q.y) : sum;
+          }, 0),
+        }));
+        hub = fade.globe > 0 ? project(hubVector) : onMap(hubMap);
+
+        ctx.setTransform(scale, 0, 0, scale, 0, 0);
+        ctx.strokeStyle = ACCENT;
+        ctx.lineCap = "round";
+        ctx.lineWidth = 1;
+        ctx.globalAlpha = Math.max(fade.map, fade.globe) * 0.55;
+        ctx.setLineDash([0.5, 3.5]);
+        paths.forEach((p) => line(ctx, p.points, 0, 1));
+        ctx.setLineDash([]);
+
+        if (fade.globe > 0) {
+          ctx.globalAlpha = fade.globe;
           ctx.font = `700 ${Math.max(13, size / 34)}px ${font}`;
           ctx.textBaseline = "middle";
           ctx.lineJoin = "round";
           ctx.lineWidth = 5;
           ctx.strokeStyle = "#17191c";
           CITIES.forEach((c, i) => {
+            const p = project(cityVectors[i]);
+            ctx.fillStyle = ACCENT;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+            ctx.fill();
             if (!c.label) return;
-            const p = project(cityVectors[i][0], cityVectors[i][1], cityVectors[i][2]);
             const x = p.x + (c.side === "left" ? -10 : 10);
             const y = p.y + (c.label === "US" ? 14 : 0);
             ctx.textAlign = c.side === "left" ? "right" : "left";
@@ -302,25 +350,42 @@ export default function HeroGlobe() {
             ctx.fillText(c.label, x, y);
           });
         }
-
-        const hubAlpha = Math.max(mapIn, globeIn);
-        if (hubAlpha > 0) {
-          const hub =
-            globeIn > 0 ? project(hubVector[0], hubVector[1], hubVector[2]) : onMap(hubMap);
-          const ring = (time * 0.6) % 1;
-          ctx.fillStyle = ACCENT;
-          ctx.strokeStyle = ACCENT;
-          ctx.lineWidth = 1.5;
-          ctx.globalAlpha = hubAlpha;
-          ctx.beginPath();
-          ctx.arc(hub.x, hub.y, 5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.globalAlpha = hubAlpha * (1 - ring);
-          ctx.beginPath();
-          ctx.arc(hub.x, hub.y, 5 + ring * 14, 0, Math.PI * 2);
-          ctx.stroke();
-        }
         ctx.globalAlpha = 1;
+      };
+
+      // The moving dashes sit on their own canvas, so they never redraw the dots.
+      const drawPulses = (time: number) => {
+        const fade = fades();
+        const alpha = Math.max(fade.map, fade.globe);
+        const c = pulseCtx;
+        c.setTransform(scale, 0, 0, scale, 0, 0);
+        c.clearRect(0, 0, size, size);
+        if (alpha === 0) return;
+
+        const pace = fade.globe > 0 ? 0.154 : 0.22;
+        c.strokeStyle = c.fillStyle = ACCENT;
+        c.lineCap = "round";
+        c.lineWidth = Math.max(3, size / 105);
+        c.globalAlpha = alpha;
+        paths.forEach(({ points, length }, i) => {
+          const dash = Math.min(0.3, (size * 0.02) / Math.max(1, length));
+          const pulses = length > size * 0.2 ? 2 : 1;
+          for (let k = 0; k < pulses; k++) {
+            const u = ((time * pace + i * 0.37 + k / pulses) % 1) * (1 - dash);
+            line(c, points, u, u + dash);
+          }
+        });
+
+        const ring = (time * 0.6) % 1;
+        c.beginPath();
+        c.arc(hub.x, hub.y, 5, 0, Math.PI * 2);
+        c.fill();
+        c.lineWidth = 1.5;
+        c.globalAlpha = alpha * (1 - ring);
+        c.beginPath();
+        c.arc(hub.x, hub.y, 5 + ring * 14, 0, Math.PI * 2);
+        c.stroke();
+        c.globalAlpha = 1;
       };
 
       resize();
@@ -333,10 +398,12 @@ export default function HeroGlobe() {
         state.intro = 1;
         state.morph = 0;
         gsap.set(cards[0], { autoAlpha: 1 });
-        draw(0.4);
+        drawScene();
+        drawPulses(0.4);
         const ro = new ResizeObserver(() => {
           resize();
-          draw(0.4);
+          drawScene();
+          drawPulses(0.4);
         });
         ro.observe(el);
         return () => ro.disconnect();
@@ -363,8 +430,8 @@ export default function HeroGlobe() {
             .timeline({
               defaults: { ease: "none" },
               scrollTrigger: pinned
-                ? { trigger: stage, start: 0, end: "bottom bottom", scrub: 0.5 }
-                : { trigger: trackEl, start: "clamp(top 45%)", end: "bottom 72%", scrub: 0.5 },
+                ? { trigger: stage, start: 0, end: "bottom bottom", scrub: 0.25 }
+                : { trigger: trackEl, start: "clamp(top 45%)", end: "bottom 72%", scrub: 0.25 },
             })
             .fromTo(state, { morph: 0 }, { morph: 1, duration: 0.8 }, 0)
             .fromTo(
@@ -377,8 +444,13 @@ export default function HeroGlobe() {
             .to({}, { duration: 0.18 });
 
           let onScreen = false;
+          let lastPulse = 0;
           const tick = (time: number) => {
-            if (onScreen) draw(time);
+            if (!onScreen) return;
+            drawScene();
+            if (time - lastPulse < 1 / 32) return;
+            lastPulse = time;
+            drawPulses(time);
           };
           gsap.ticker.add(tick);
           const io = new IntersectionObserver(([entry]) => {
@@ -407,11 +479,13 @@ export default function HeroGlobe() {
   return (
     <div className="globe-track" ref={track}>
       <div className="globe">
+        <div className="globe-disc" ref={disc} />
         <canvas
           ref={canvas}
           role="img"
           aria-label="Dotted map of Bangladesh that turns into a globe, with lines running from Dhaka to the UK, the US and Canada"
         />
+        <canvas className="globe-pulses" ref={pulseCanvas} aria-hidden="true" />
         <div className="globe-card globe-card-map">
           <p>
             <strong>Nirjhar Paul</strong>
